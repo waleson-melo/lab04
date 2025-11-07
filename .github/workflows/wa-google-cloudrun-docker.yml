@@ -1,6 +1,5 @@
 name: GCP Deploy
-on:
-  push
+on: push
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -10,12 +9,12 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Lint
-        id : lint-step
+        id: lint-step
         #continue-on-error: true
         run: npm run lint
       - name: check-lint
         if: failure() && steps.lint-step.outcome == 'failure'
-        run: echo "Codigo precisa ser revisto!!"
+        run: echo "Codigo precisa ser revisto!!!"
   build_docker:
     needs: lint
     runs-on: ubuntu-latest
@@ -34,7 +33,7 @@ jobs:
         with:
           context: ./
           push: true
-          dockerfile: ./Dockerfile   # Specify the path to your Dockerfile here
+          dockerfile: ./Dockerfile # Specify the path to your Dockerfile here
           tags: walesonapmelo/webacademy:latest
   deploy:
     needs: lint
